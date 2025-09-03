@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Promaster | Estudos de Programação</title>
+  <!-- Google Fonts profissional -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Roboto:400;500&family=Roboto+Mono&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --roxo: #6C3483;
+      --roxo-medio: #A569BD;
+      --roxo-claro: #D2B4DE;
+      --cinza: #232323;
+      --cinza-claro: #F4F6F7;
+      --card-bg: #232323;
+      --card-shadow: 0 8px 32px rgba(108,52,131,0.20);
+      --card-border: #6C3483;
+      --accent: #A569BD;
+      --header-bg: linear-gradient(90deg, #6C3483 0%, #232323 80%);
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(120deg, #232323 0%, #6C3483 100%);
+      font-family: 'Roboto', Arial, sans-serif;
+      color: var(--cinza-claro);
+    }
+    header {
+      width: 100vw;
+      background: var(--header-bg);
+      box-shadow: 0 2px 16px var(--roxo-medio);
+      padding: 0 0 18px 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    header img {
+      width: 110px;
+      border-radius: 50%;
+      margin-top: 24px;
+      margin-bottom: 8px;
+      box-shadow: 0 4px 40px var(--roxo-claro);
+      border: 4px solid var(--roxo-medio);
+      object-fit: cover;
+      background: var(--cinza);
+    }
+    header h1 {
+      margin: 0 0 6px 0;
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: 2.8em;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--roxo-claro);
+      text-shadow: 0 2px 24px var(--cinza);
+    }
+    nav {
+      display: flex;
+      gap: 32px;
+      margin-bottom: 12px;
+    }
+    nav a {
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--cinza-claro);
+      background: var(--roxo);
+      border-radius: 22px;
+      padding: 10px 26px;
+      box-shadow: 0 2px 12px var(--roxo-claro);
+      font-size: 1.13em;
+      transition: background .3s, color .3s, transform .3s;
+      position: relative;
+      outline: none;
+    }
+    nav a:hover, nav a:focus {
+      background: var(--accent);
+      color: var(--cinza);
+      transform: scale(1.08);
+      box-shadow: 0 8px 24px var(--roxo-claro);
+    }
+    main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 44px 2vw 100px 2vw;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    section {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 44px;
+    }
+    .decor {
+      width: 100%;
+      max-width: 560px;
+      border-radius: 28px;
+      margin: 22px auto 14px auto;
+      box-shadow: 0 8px 60px var(--roxo-medio);
+      object-fit: cover;
+      border: 2px solid var(--accent);
+      display: block;
+    }
+    h2 {
+      font-family: 'Montserrat', Arial, sans-serif;
+      color: var(--accent);
+      font-size: 2em;
+      margin-bottom: 18px;
+      text-align: center;
+    }
+    details {
+      background: var(--card-bg);
+      border: 2px solid var(--card-border);
+      border-radius: 18px;
+      padding: 28px 28px;
+      margin-bottom: 24px;
+      box-shadow: var(--card-shadow);
+      width: 100%;
+      max-width: 720px;
+      text-align: left;
+      font-size: 1.08em;
+      transition: box-shadow .2s;
+      position: relative;
+    }
+    details[open] {
+      box-shadow: 0 12px 48px var(--roxo-medio);
+      border-color: var(--accent);
+    }
+    details summary {
+      font-size: 1.18em;
+      font-family: 'Montserrat', Arial, sans-serif;
+      color: var(--accent);
+      font-weight: bold;
+      cursor: pointer;
+      text-align: left;
+      outline: none;
+      margin-bottom: 8px;
+      transition: color .2s;
+    }
+    details[open] summary {
+      color: var(--roxo-claro);
+    }
+    .explicacao {
+      margin: 15px 0 2px 0;
+      font-size: 1.09em;
+      line-height: 1.7;
+      color: var(--cinza-claro);
+    }
+    .topico-titulo {
+      color: var(--accent);
+      font-weight: bold;
+      margin-top: 14px;
+      margin-bottom: 5px;
+      display: block;
+      font-size: 1.14em;
+      font-family: 'Montserrat', Arial, sans-serif;
+    }
+    .explicacao ul {
+      margin: 10px 0 10px 26px;
+      padding: 0;
+      color: #E5E8E8;
+    }
+    .exemplo {
+      background: #181818;
+      border-left: 4px solid var(--accent);
+      padding: 9px 14px;
+      border-radius: 6px;
+      margin: 10px 0;
+      font-family: 'Roboto Mono', monospace;
+      font-size: .97em;
+      color: #D5DBDB;
+      white-space: pre-line;
+    }
+    .dica {
+      background: var(--roxo-medio);
+      border-radius: 6px;
+      padding: 8px 14px;
+      color: var(--cinza-claro);
+      font-style: italic;
+      margin: 8px 0;
+      font-size: .98em;
+      box-shadow: 0 2px 14px var(--accent);
+    }
+    .aplicacoes {
+      margin-top: 10px;
+      background: #232323;
+      border-radius: 5px;
+      border-left: 3px solid var(--accent);
+      padding: 8px 14px;
+      color: var(--roxo-claro);
+      font-size: .98em;
+    }
+    .exercicios {
+      background: #232323;
+      border-radius: 5px;
+      border-left: 3px solid var(--roxo-medio);
+      padding: 8px 14px;
+      color: var(--accent);
+      font-size: .97em;
+      margin: 6px 0 0 0;
+    }
+    form {
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+    form input, form textarea {
+      width: 100%;
+      padding: 14px;
+      background: #181818;
+      color: var(--cinza-claro);
+      border: 2px solid var(--roxo-medio);
+      border-radius: 13px;
+      font-size: 1em;
+      font-family: 'Roboto', Arial, sans-serif;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 12px var(--accent);
+    }
+    form button {
+      background: linear-gradient(90deg, var(--accent) 40%, var(--roxo) 100%);
+      color: var(--cinza-claro);
+      border: none;
+      padding: 16px 38px;
+      border-radius: 11px;
+      cursor: pointer;
+      font-size: 1.09em;
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-weight: bold;
+      margin-top: 10px;
+      box-shadow: 0 3px 18px var(--accent);
+      transition: background .3s, box-shadow .3s, transform .3s;
+    }
+    form button:hover {
+      background: linear-gradient(90deg, var(--roxo) 55%, var(--accent) 100%);
+      box-shadow: 0 8px 28px var(--roxo-claro);
+      transform: scale(1.08);
+    }
+    footer {
+      text-align: center;
+      padding: 26px 0;
+      background: var(--cinza);
+      color: var(--accent);
+      font-family: 'Montserrat', Arial, sans-serif;
+      font-size: 1.13em;
+      width: 100vw;
+      box-shadow: 0 -2px 20px var(--roxo-medio);
+      margin-top: 54px;
+    }
+    @media (max-width: 900px) {
+      main { max-width: 98vw; }
+      details { max-width: 98vw;}
+      .decor { max-width: 98vw;}
+    }
+    @media (max-width: 700px) {
+      main { padding: 18px 2vw 60px 2vw; }
+      .decor { max-width: 98vw; }
+      details { padding: 10px 5px; }
+      h2 { font-size: 1.2em;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="https://images.unsplash.com/photo-1519125323398-675f0ddb6308?auto=format&fit=crop&w=500&q=80" alt="Logo Promaster" />
+    <h1>Promaster</h1>
+    <nav>
+      <a href="#inicio">Início</a>
+      <a href="#conteudo">Conteúdos</a>
+      <a href="#exercicios">Exercícios</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+  <main>
+    <section id="inicio">
+      <img class="decor" src="https://images.pexels.com/photos/1181675/pexels-photo-1181675.jpeg?auto=compress&w=800" alt="Estudo de programação" />
+      <h2>Bem-vindo ao site de estudos de programação!</h2>
+      <p>Aprenda do básico ao avançado com explicações modernas, exemplos práticos e exercícios desafiadores.</p>
+    </section>
+    <section id="conteudo">
+      <img class="decor" src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?auto=format&fit=crop&w=800&q=80" alt="Conteúdo em destaque" />
+      <h2>Conteúdos</h2>
+
+      <details>
+        <summary>Algoritmo</summary>
+        <div class="explicacao">
+          <span class="topico-titulo">O que é?</span>
+          Algoritmo é uma sequência de passos lógicos para solucionar um problema. Está presente em receitas, rotinas diárias e programação.
+          <span class="topico-titulo">Características essenciais:</span>
+          <ul>
+            <li>Sequencial: cada passo é executado na ordem.</li>
+            <li>Clareza: cada instrução é compreensível.</li>
+            <li>Generalidade: serve para várias situações.</li>
+            <li>Fim definido: sempre termina.</li>
+          </ul>
+          <span class="topico-titulo">Como representar:</span>
+          <ul>
+            <li>Pseudocódigo</li>
+            <li>Fluxograma</li>
+            <li>Linguagem de programação</li>
+          </ul>
+          <span class="topico-titulo">Exemplo prático:</span>
+          <div class="exemplo">
+            INÍCIO
+            Ler número1
+            Ler número2
+            resultado = número1 + número2
+            Mostrar resultado
+            FIM
+          </div>
+          <span class="topico-titulo">Aplicações:</span>
+          <div class="aplicacoes">
+            <ul>
+              <li>Cálculos matemáticos</li>
+              <li>Automação de tarefas</li>
+              <li>Jogos digitais</li>
+              <li>Sistemas de recomendação</li>
+            </ul>
+          </div>
+          <span class="topico-titulo">Exercícios:</span>
+          <div class="exercicios">
+            1. Crie um algoritmo que leia três notas e calcule a média.<br>
+            2. Desafio: Se a média ≥ 6, mostrar "Aprovado", senão "Reprovado".<br>
+            3. Faça um fluxograma para calcular o IMC de uma pessoa.
+          </div>
+          <div class="dica">
+            Dica: Use papel e lápis para desenhar seus primeiros algoritmos e entender melhor!
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary>Introdução às Linguagens de Programação</summary>
+        <div class="explicacao">
+          <span class="topico-titulo">Conceito:</span>
+          Linguagens de programação são sistemas de regras para dar instruções ao computador e criar programas.
+          <span class="topico-titulo">Principais linguagens:</span>
+          <ul>
+            <li>Python: fácil, versátil e ótima para iniciantes</li>
+            <li>JavaScript: essencial para programação web</li>
+            <li>Java: robusta, usada em grandes sistemas</li>
+            <li>C: poderosa para sistemas e alto desempenho</li>
+          </ul>
+          <span class="topico-titulo">Compiladas vs Interpretadas:</span>
+          <ul>
+            <li><b>Compiladas:</b> O código é convertido antes de rodar (ex: C, Java)</li>
+            <li><b>Interpretadas:</b> O código é traduzido em tempo real (ex: Python, JavaScript)</li>
+          </ul>
+          <span class="topico-titulo">Exemplo de código:</span>
+          <div class="exemplo">
+            Python:<br>
+            print("Olá, mundo!")<br><br>
+            JavaScript:<br>
+            console.log("Olá, mundo!");
+          </div>
+          <span class="topico-titulo">Aplicações:</span>
+          <div class="aplicacoes">
+            <ul>
+              <li>Desenvolvimento de aplicativos e sistemas</li>
+              <li>Criação de sites e plataformas web</li>
+              <li>Automação de tarefas</li>
+              <li>Jogos digitais</li>
+            </ul>
+          </div>
+          <span class="topico-titulo">Exercícios:</span>
+          <div class="exercicios">
+            1. Pesquise sobre Python e JavaScript, e escreva 3 diferenças.<br>
+            2. Faça um código em Python que peça seu nome e mostre uma saudação.<br>
+            3. Desafio: Crie um programa que pergunta a idade e diz se pode votar.
+          </div>
+          <div class="dica">
+            Dica: Comece por Python, é ótima para aprender lógica!
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary>Estruturas de Dados</summary>
+        <div class="explicacao">
+          <span class="topico-titulo">Definição:</span>
+          Estruturas de dados organizam informações para facilitar operações como busca, inserção, remoção e ordenação.
+          <span class="topico-titulo">Principais tipos:</span>
+          <ul>
+            <li>Listas/Arrays: sequência de elementos</li>
+            <li>Pilhas: último a entrar, primeiro a sair (LIFO)</li>
+            <li>Filas: primeiro a entrar, primeiro a sair (FIFO)</li>
+            <li>Dicionários/Mapas: pares de chave-valor</li>
+          </ul>
+          <span class="topico-titulo">Exemplo de array:</span>
+          <div class="exemplo">
+            Python:<br>
+            nomes = ["Ana", "Bruno", "Carlos"]
+            <br>
+            JavaScript:<br>
+            let nomes = ["Ana", "Bruno", "Carlos"];
+          </div>
+          <span class="topico-titulo">Aplicações:</span>
+          <div class="aplicacoes">
+            <ul>
+              <li>Cadastro de clientes</li>
+              <li>Histórico de operações</li>
+              <li>Implementação de algoritmos</li>
+              <li>Gerenciamento de filas de impressão</li>
+            </ul>
+          </div>
+          <span class="topico-titulo">Exercícios:</span>
+          <div class="exercicios">
+            1. Crie uma lista com 5 números e mostre o maior.<br>
+            2. Implemente uma fila simples em Python.<br>
+            3. Desafio: Crie um dicionário com nome e idade de 3 pessoas.
+          </div>
+          <div class="dica">
+            Dica: Teste cada estrutura em pequenos programas para entender seu funcionamento!
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary>Programação Orientada a Objetos (POO)</summary>
+        <div class="explicacao">
+          <span class="topico-titulo">Conceito:</span>
+          Paradigma que organiza o código em classes e objetos, agrupando dados e comportamentos.
+          <span class="topico-titulo">Elementos principais:</span>
+          <ul>
+            <li>Classe: molde para criar objetos</li>
+            <li>Objeto: instância da classe</li>
+            <li>Herança: compartilhar características</li>
+            <li>Encapsulamento: proteger dados</li>
+            <li>Polimorfismo: métodos com comportamentos diferentes</li>
+          </ul>
+          <span class="topico-titulo">Exemplo em Python:</span>
+          <div class="exemplo">
+            class Pessoa:
+                def __init__(self, nome):
+                    self.nome = nome
+          </div>
+          <span class="topico-titulo">Aplicações:</span>
+          <div class="aplicacoes">
+            <ul>
+              <li>Jogos digitais</li>
+              <li>Sistemas bancários</li>
+              <li>Sites e aplicativos</li>
+            </ul>
+          </div>
+          <span class="topico-titulo">Exercícios:</span>
+          <div class="exercicios">
+            1. Crie uma classe Aluno com nome e nota.<br>
+            2. Adicione um método para verificar se está aprovado.<br>
+            3. Desafio: Herde Aluno de Pessoa e adicione método de apresentação.
+          </div>
+          <div class="dica">
+            Dica: Modele seus objetos pensando no mundo real!
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary>Algoritmos Avançados</summary>
+        <div class="explicacao">
+          <span class="topico-titulo">Exemplos:</span>
+          <ul>
+            <li>Ordenação: Bubble Sort, Quick Sort, Merge Sort</li>
+            <li>Busca: binária, linear, em profundidade/largura</li>
+            <li>Recursividade: função que chama a si mesma</li>
+            <li>Algoritmos gulosos, backtracking</li>
+          </ul>
+          <span class="topico-titulo">Exemplo de busca binária:</span>
+          <div class="exemplo">
+            def busca_binaria(lista, valor):
+                inicio, fim = 0, len(lista)-1
+                while inicio <= fim:
+                    meio = (inicio+fim)//2
+                    if lista[meio] == valor:
+                        return meio
+                    elif lista[meio] < valor:
+                        inicio = meio+1
+                    else:
+                        fim = meio-1
+                return -1
+          </div>
+          <span class="topico-titulo">Aplicações:</span>
+          <div class="aplicacoes">
+            <ul>
+              <li>Processamento de grandes volumes de dados</li>
+              <li>Inteligência artificial</li>
+              <li>Soluções de otimização</li>
+            </ul>
+          </div>
+          <span class="topico-titulo">Exercícios:</span>
+          <div class="exercicios">
+            1. Implemente o Bubble Sort.<br>
+            2. Resolva as Torres de Hanoi com recursividade.<br>
+            3. Desafio: Crie um algoritmo guloso para troco mínimo.
+          </div>
+          <div class="dica">
+            Dica: Visualize o passo a passo do algoritmo para entender!
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary>Estruturas de Dados Avançadas</summary>
+        <div class="explicacao">
+          <span class="topico-titulo">Tipos:</span>
+          <ul>
+            <li>Árvores (binária, AVL): buscas rápidas, organização hierárquica</li>
+            <li>Grafos: redes, mapas, conexões</li>
+            <li>Listas ligadas: fácil inserção e remoção</li>
+            <li>Tabelas hash: busca eficiente por chave</li>
+          </ul>
+          <span class="topico-titulo">Exemplo lista ligada:</span>
+          <div class="exemplo">
+            class No:
+                def __init__(self, dado, prox=None):
+                    self.dado = dado
+                    self.prox = prox
+          </div>
+          <span class="topico-titulo">Aplicações:</span>
+          <div class="aplicacoes">
+            <ul>
+              <li>Bancos de dados</li>
+              <li>Redes de computadores</li>
+              <li>Algoritmos de busca e ordenação</li>
+              <li>Estruturas de cache</li>
+            </ul>
+          </div>
+          <span class="topico-titulo">Exercícios:</span>
+          <div class="exercicios">
+            1. Implemente uma árvore binária.<br>
+            2. Crie uma função para buscar valor em um grafo.<br>
+            3. Desafio: Implemente uma tabela hash simples.
+          </div>
+          <div class="dica">
+            Dica: Desenhe a estrutura para visualizar como funciona!
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary>Desenvolvimento Web (React)</summary>
+        <div class="explicacao">
+          <span class="topico-titulo">O que é?</span>
+          React é uma biblioteca JavaScript para criar interfaces de usuário dinâmicas, reativas e de alta performance.
+          <span class="topico-titulo">Conceitos chave:</span>
+          <ul>
+            <li>Componentes: blocos reutilizáveis</li>
+            <li>Props: propriedades enviadas aos componentes</li>
+            <li>Estado: controla dados que mudam</li>
+            <li>JSX: sintaxe semelhante ao HTML</li>
+          </ul>
+          <span class="topico-titulo">Exemplo de componente:</span>
+          <div class="exemplo">
+            function Saudacao(props) {
+                return <h1>Olá, {props.nome}!</h1>;
+            }
+          </div>
+          <span class="topico-titulo">Aplicações:</span>
+          <div class="aplicacoes">
+            <ul>
+              <li>Sites dinâmicos</li>
+              <li>Dashboards</li>
+              <li>Apps de redes sociais</li>
+              <li>Plataformas de ensino</li>
+            </ul>
+          </div>
+          <span class="topico-titulo">Exercícios:</span>
+          <div class="exercicios">
+            1. Crie um componente que exibe uma mensagem personalizada.<br>
+            2. Monte uma lista dinâmica de tarefas usando estado.<br>
+            3. Desafio: Faça um formulário de contato funcional.
+          </div>
+          <div class="dica">
+            Dica: Use o site oficial do React para explorar exemplos!
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary>Python Avançado</summary>
+        <div class="explicacao">
+          <span class="topico-titulo">Tópicos importantes:</span>
+          <ul>
+            <li>Manipulação de arquivos</li>
+            <li>Uso de módulos e pacotes</li>
+            <li>Frameworks web: Flask, Django</li>
+            <li>Automação de tarefas</li>
+            <li>Análise de dados: pandas, numpy</li>
+          </ul>
+          <span class="topico-titulo">Exemplo: leitura de arquivo</span>
+          <div class="exemplo">
+            with open("dados.txt") as arquivo:
+                conteudo = arquivo.read()
+          </div>
+          <span class="topico-titulo">Aplicações:</span>
+          <div class="aplicacoes">
+            <ul>
+              <li>Sites e APIs</li>
+              <li>Robôs e automações</li>
+              <li>Ciência de dados</li>
+              <li>Processamento de texto</li>
+            </ul>
+          </div>
+          <span class="topico-titulo">Exercícios:</span>
+          <div class="exercicios">
+            1. Crie um programa que lê um arquivo e mostra o número de linhas.<br>
+            2. Implemente uma API simples com Flask.<br>
+            3. Desafio: Leia um arquivo CSV e mostre a média de uma coluna.
+          </div>
+          <div class="dica">
+            Dica: Consulte sempre a documentação oficial dos pacotes!
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary>Calculadora</summary>
+        <div class="explicacao">
+          <span class="topico-titulo">Como funciona?</span>
+          Calculadora realiza operações matemáticas básicas: adição, subtração, multiplicação e divisão.
+          <span class="topico-titulo">Lógica básica:</span>
+          <div class="exemplo">
+            1. Ler dois números
+            2. Escolher a operação
+            3. Executar cálculo
+            4. Mostrar resultado
+          </div>
+          <span class="topico-titulo">Exemplo em JavaScript:</span>
+          <div class="exemplo">
+            function soma(a, b) {
+                return a + b;
+            }
+          </div>
+          <span class="topico-titulo">Aplicações:</span>
+          <div class="aplicacoes">
+            <ul>
+              <li>Exercício de lógica</li>
+              <li>Sistemas financeiros</li>
+              <li>Calculadoras científicas</li>
+            </ul>
+          </div>
+          <span class="topico-titulo">Exercícios:</span>
+          <div class="exercicios">
+            1. Implemente uma calculadora que realiza as quatro operações.<br>
+            2. Adicione cálculo de porcentagem e raiz quadrada.<br>
+            3. Desafio: Implemente cálculo de potência.
+          </div>
+          <div class="dica">
+            Dica: Teste cada operação separadamente para identificar erros!
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary>Site Pessoal</summary>
+        <div class="explicacao">
+          <span class="topico-titulo">O que incluir?</span>
+          <ul>
+            <li>Nome, foto e contato</li>
+            <li>Descrição profissional</li>
+            <li>Projetos e portfólio</li>
+            <li>Links para redes sociais</li>
+          </ul>
+          <span class="topico-titulo">Estrutura básica:</span>
+          <div class="exemplo">
+            &lt;header&gt; Nome e foto &lt;/header&gt;
+            &lt;section&gt; Sobre &lt;/section&gt;
+            &lt;section&gt; Projetos &lt;/section&gt;
+            &lt;footer&gt; Contato &lt;/footer&gt;
+          </div>
+          <span class="topico-titulo">Dicas para destacar:</span>
+          <div class="aplicacoes">
+            <ul>
+              <li>Use cores modernas e fontes bonitas</li>
+              <li>Inclua imagens dos projetos</li>
+              <li>Adicione depoimentos e conquistas</li>
+              <li>Facilite o contato com formulários</li>
+            </ul>
+          </div>
+          <span class="topico-titulo">Exercícios:</span>
+          <div class="exercicios">
+            1. Crie seu site pessoal com HTML e CSS.<br>
+            2. Adicione uma galeria de projetos interativa.<br>
+            3. Desafio: Inclua um blog com publicações.
+          </div>
+        </div>
+      </details>
+
+      <details>
+        <summary>App de Quiz</summary>
+        <div class="explicacao">
+          <span class="topico-titulo">Como funciona?</span>
+          O app apresenta perguntas, opções de resposta, calcula pontos e mostra o resultado final.
+          <span class="topico-titulo">Elementos principais:</span>
+          <ul>
+            <li>Banco de perguntas</li>
+            <li>Lógica para verificar respostas</li>
+            <li>Pontuação e feedback</li>
+            <li>Interface amigável</li>
+          </ul>
+          <span class="topico-titulo">Exemplo de lógica em pseudocódigo:</span>
+          <div class="exemplo">
+            Para cada pergunta:
+                Mostrar pergunta
+                Receber resposta
+                Verificar se está correta
+                Atualizar pontuação
+            Mostrar resultado final
+          </div>
+          <span class="topico-titulo">Aplicações:</span>
+          <div class="aplicacoes">
+            <ul>
+              <li>Aprendizado gamificado</li>
+              <li>Testes de conhecimento</li>
+              <li>Ferramentas educacionais</li>
+            </ul>
+          </div>
+          <span class="topico-titulo">Exercícios:</span>
+          <div class="exercicios">
+            1. Crie um quiz com 5 perguntas.<br>
+            2. Adicione timer para cada pergunta.<br>
+            3. Desafio: Implemente ranking dos melhores resultados.
+          </div>
+          <div class="dica">
+            Dica: Use imagens e sons para tornar o app mais divertido!
+          </div>
+        </div>
+      </details>
+    </section>
+    <section id="exercicios">
+      <img class="decor" src="https://images.pexels.com/photos/256401/pexels-photo-256401.jpeg?auto=compress&w=800" alt="Exercícios de programação" />
+      <h2>Exercícios</h2>
+      <p>Veja as atividades sugeridas em cada módulo nos <a href="#conteudo">conteúdos</a> acima.</p>
+    </section>
+    <section id="contato">
+      <img class="decor" src="https://images.pexels.com/photos/1181355/pexels-photo-1181355.jpeg?auto=compress&w=800" alt="Contato Promaster" />
+      <h2>Contato</h2>
+      <form>
+        <input type="text" placeholder="Seu nome">
+        <input type="email" placeholder="Seu email">
+        <textarea placeholder="Sua mensagem"></textarea>
+        <button type="submit">Enviar</button>
+      </form>
+    </section>
+  </main>
+  <footer>
+    <p>&copy; 2025 Promaster</p>
+  </footer>
+</body>
+</html>
+<!-- Google Fonts e SVGs já inclusos! -->
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Roboto:400;500&display=swap" rel="stylesheet">
+<style>
+.materias-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: linear-gradient(120deg, #232323 0%, #6C3483 100%);
+  padding: 60px 0;
+  min-width: 100vw;
+}
+.materias-title {
+  font-family: 'Montserrat', Arial, sans-serif;
+  color: #A569BD;
+  font-size: 2.6em;
+  font-weight: 700;
+  margin-bottom: 34px;
+  letter-spacing: 2px;
+  text-shadow: 0 2px 18px #23232390;
+}
+.materias-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 42px;
+  max-width: 1100px;
+  width: 95vw;
+  margin: 0 auto;
+}
+.materia-card {
+  background: #232323;
+  border-radius: 24px;
+  box-shadow: 0 8px 36px rgba(108,52,131,.18), 0 2px 10px #A569BD20;
+  border: 2px solid #A569BD60;
+  transition: transform .18s, box-shadow .18s, border-color .2s;
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+  cursor: pointer;
+  min-height: 100px;
+}
+.materia-card.open {
+  box-shadow: 0 18px 52px #A569BD70;
+  border-color: #A569BD;
+  transform: scale(1.03);
+}
+.materia-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 28px 16px 28px;
+  background: linear-gradient(92deg,#6C3483 30%,#232323 90%);
+  transition: background .3s;
+  cursor: pointer;
+}
+.materia-card.open .materia-header {
+  background: linear-gradient(92deg,#A569BD 60%,#232323 100%);
+}
+.materia-icon {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: inline-block;
+  transition: filter .2s;
+}
+.materia-title {
+  font-family: 'Montserrat', Arial, sans-serif;
+  font-size: 1.37em;
+  font-weight: 700;
+  color: #F4F6F7;
+  margin: 0;
+  letter-spacing: 1px;
+  transition: color .2s;
+}
+.materia-card.open .materia-title {
+  color: #A569BD;
+}
+.materia-arrow {
+  margin-left: auto;
+  width: 28px;
+  height: 28px;
+  transition: transform .35s cubic-bezier(.64,.09,.31,.99);
+  will-change: transform;
+  fill: #A569BD;
+}
+.materia-card.open .materia-arrow {
+  transform: rotate(90deg) scale(1.15);
+  fill: #D2B4DE;
+}
+.materia-content {
+  padding: 0 28px 28px 28px;
+  font-family: 'Roboto', Arial, sans-serif;
+  color: #F4F6F7;
+  font-size: 1.07em;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: max-height .5s cubic-bezier(.76,.01,.34,.99), opacity .3s;
+}
+.materia-card.open .materia-content {
+  opacity: 1;
+  pointer-events: auto;
+  max-height: 800px;
+  animation: fadeIn .5s;
+}
+@keyframes fadeIn {
+  from { opacity:0; transform: translateY(15px);}
+  to { opacity:1; transform: translateY(0);}
+}
+.materia-content .topico-titulo {
+  font-weight: bold;
+  color: #A569BD;
+  margin-top: 14px;
+  margin-bottom: 6px;
+  display: block;
+  font-size: 1.13em;
+  font-family: 'Montserrat', Arial, sans-serif;
+}
+.materia-content ul {
+  margin: 8px 0 8px 23px;
+  padding: 0;
+}
+.materia-content .exemplo, .materia-content .dica {
+  background: #181818;
+  border-left: 4px solid #A569BD;
+  padding: 9px 14px;
+  border-radius: 6px;
+  margin: 10px 0;
+  font-family: 'Roboto Mono', monospace;
+  font-size: .97em;
+  color: #D5DBDB;
+  white-space: pre-line;
+}
+.materia-content .dica {
+  background: #A569BD30;
+  color: #F4F6F7;
+  font-style: italic;
+  box-shadow: 0 2px 14px #A569BD60;
+}
+.materia-content .aplicacoes, .materia-content .exercicios {
+  margin-top: 10px;
+  background: #232323;
+  border-radius: 5px;
+  border-left: 3px solid #A569BD;
+  padding: 8px 14px;
+  color: #D2B4DE;
+  font-size: .98em;
+}
+.materia-content .exercicios {
+  border-left: 3px solid #A569BD;
+  color: #A569BD;
+  font-size: .97em;
+}
+
+@media (max-width: 900px) {
+  .materias-cards { grid-template-columns: 1fr; }
+  .materia-card { max-width: 98vw;}
+}
+</style>
+<section class="materias-section" id="conteudo">
+  <h2 class="materias-title">Materiais & Conteúdos</h2>
+  <div class="materias-cards">
+
+    <!-- Card Algoritmo -->
+    <div class="materia-card">
+      <div class="materia-header">
+        <span class="materia-icon">
+          <!-- Algoritmo SVG -->
+          <svg width="38" height="38" fill="none" viewBox="0 0 38 38">
+            <rect x="5" y="5" width="28" height="28" rx="8" fill="#A569BD"/>
+            <path d="M13 16h12M13 22h12" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="materia-title">Algoritmo</span>
+        <svg class="materia-arrow" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </div>
+      <div class="materia-content">
+        <span class="topico-titulo">O que é?</span>
+        Algoritmo é uma sequência de passos lógicos para solucionar um problema. Presente em receitas, rotinas diárias e programação.<br>
+        <span class="topico-titulo">Características:</span>
+        <ul>
+          <li>Sequencial, clara e precisa</li>
+          <li>Generalidade</li>
+          <li>Fim definido</li>
+        </ul>
+        <span class="topico-titulo">Como representar:</span>
+        <ul>
+          <li>Pseudocódigo</li>
+          <li>Fluxograma</li>
+          <li>Linguagem de programação</li>
+        </ul>
+        <span class="topico-titulo">Exemplo:</span>
+        <div class="exemplo">
+          INÍCIO
+          Ler número1
+          Ler número2
+          resultado = número1 + número2
+          Mostrar resultado
+          FIM
+        </div>
+        <span class="topico-titulo">Aplicações:</span>
+        <div class="aplicacoes">
+          <ul>
+            <li>Cálculos matemáticos</li>
+            <li>Automação de tarefas</li>
+            <li>Jogos digitais</li>
+            <li>Sistemas de recomendação</li>
+          </ul>
+        </div>
+        <span class="topico-titulo">Exercícios:</span>
+        <div class="exercicios">
+          1. Crie um algoritmo que leia três notas e calcule a média.<br>
+          2. Desafio: Se a média ≥ 6, mostrar "Aprovado", senão "Reprovado".<br>
+          3. Faça um fluxograma para calcular o IMC de uma pessoa.
+        </div>
+        <div class="dica">
+          Dica: Use papel e lápis para desenhar seus primeiros algoritmos!
+        </div>
+      </div>
+    </div>
+
+    <!-- Card Linguagens -->
+    <div class="materia-card">
+      <div class="materia-header">
+        <span class="materia-icon">
+          <!-- Linguagem SVG -->
+          <svg width="38" height="38" fill="none" viewBox="0 0 38 38">
+            <rect x="5" y="5" width="28" height="28" rx="8" fill="#D2B4DE"/>
+            <path d="M13 15h12M13 19h12M13 23h7" stroke="#6C3483" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="materia-title">Linguagens de Programação</span>
+        <svg class="materia-arrow" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </div>
+      <div class="materia-content">
+        <span class="topico-titulo">Conceito:</span>
+        Ferramentas para dar instruções ao computador, criando programas.<br>
+        <span class="topico-titulo">Principais linguagens:</span>
+        <ul>
+          <li>Python: fácil, versátil, ótima para iniciantes</li>
+          <li>JavaScript: essencial para web</li>
+          <li>Java: robusta, grandes sistemas</li>
+          <li>C: desempenho e sistemas</li>
+        </ul>
+        <span class="topico-titulo">Compiladas vs Interpretadas:</span>
+        <ul>
+          <li>Compiladas: código convertido antes de rodar (ex: C, Java)</li>
+          <li>Interpretadas: traduzido em tempo real (ex: Python, JS)</li>
+        </ul>
+        <span class="topico-titulo">Exemplo:</span>
+        <div class="exemplo">
+          Python:
+          print("Olá, mundo!")
+          JavaScript:
+          console.log("Olá, mundo!");
+        </div>
+        <span class="topico-titulo">Aplicações:</span>
+        <div class="aplicacoes">
+          <ul>
+            <li>Apps, sistemas, web</li>
+            <li>Automação de tarefas</li>
+            <li>Jogos digitais</li>
+          </ul>
+        </div>
+        <span class="topico-titulo">Exercícios:</span>
+        <div class="exercicios">
+          1. Compare Python e JavaScript, escreva 3 diferenças.<br>
+          2. Faça um código que pede o nome e mostra uma saudação.<br>
+          3. Desafio: Pergunte a idade e diga se pode votar.
+        </div>
+        <div class="dica">
+          Dica: Comece por Python, é ótima para lógica!
+        </div>
+      </div>
+    </div>
+
+    <!-- Card Estruturas de Dados -->
+    <div class="materia-card">
+      <div class="materia-header">
+        <span class="materia-icon">
+          <!-- Estruturas SVG -->
+          <svg width="38" height="38" fill="none" viewBox="0 0 38 38">
+            <rect x="5" y="5" width="28" height="28" rx="8" fill="#6C3483"/>
+            <circle cx="19" cy="19" r="8" fill="#A569BD"/>
+            <path d="M19 11v16M11 19h16" stroke="#fff" stroke-width="2"/>
+          </svg>
+        </span>
+        <span class="materia-title">Estruturas de Dados</span>
+        <svg class="materia-arrow" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </div>
+      <div class="materia-content">
+        <span class="topico-titulo">Definição:</span>
+        Estruturas de dados organizam informações para facilitar operações como busca, inserção, remoção e ordenação.<br>
+        <span class="topico-titulo">Principais tipos:</span>
+        <ul>
+          <li>Listas/Arrays</li>
+          <li>Pilhas (LIFO)</li>
+          <li>Filas (FIFO)</li>
+          <li>Dicionários/Mapas</li>
+        </ul>
+        <span class="topico-titulo">Exemplo:</span>
+        <div class="exemplo">
+          Python:
+          nomes = ["Ana", "Bruno", "Carlos"]
+        </div>
+        <span class="topico-titulo">Aplicações:</span>
+        <div class="aplicacoes">
+          <ul>
+            <li>Cadastro de clientes</li>
+            <li>Histórico de operações</li>
+            <li>Algoritmos</li>
+            <li>Filas de impressão</li>
+          </ul>
+        </div>
+        <span class="topico-titulo">Exercícios:</span>
+        <div class="exercicios">
+          1. Liste 5 números e mostre o maior.<br>
+          2. Implemente uma fila simples.<br>
+          3. Desafio: Crie um dicionário com nome e idade de 3 pessoas.
+        </div>
+        <div class="dica">
+          Dica: Teste cada estrutura em pequenos programas!
+        </div>
+      </div>
+    </div>
+
+    <!-- Card POO -->
+    <div class="materia-card">
+      <div class="materia-header">
+        <span class="materia-icon">
+          <!-- POO SVG -->
+          <svg width="38" height="38" fill="none" viewBox="0 0 38 38">
+            <rect x="5" y="5" width="28" height="28" rx="8" fill="#A569BD"/>
+            <circle cx="14" cy="19" r="5" fill="#fff"/>
+            <circle cx="24" cy="19" r="5" fill="#6C3483"/>
+          </svg>
+        </span>
+        <span class="materia-title">Programação Orientada a Objetos</span>
+        <svg class="materia-arrow" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+      </div>
+      <div class="materia-content">
+        <span class="topico-titulo">Conceito:</span>
+        Paradigma que organiza o código em classes e objetos.<br>
+        <span class="topico-titulo">Elementos principais:</span>
+        <ul>
+          <li>Classe: molde para criar objetos</li>
+          <li>Objeto: instância da classe</li>
+          <li>Herança, encapsulamento, polimorfismo</li>
+        </ul>
+        <span class="topico-titulo">Exemplo:</span>
+        <div class="exemplo">
+          class Pessoa:
+              def __init__(self, nome):
+                  self.nome = nome
+        </div>
+        <span class="topico-titulo">Aplicações:</span>
+        <div class="aplicacoes">
+          <ul>
+            <li>Jogos digitais</li>
+            <li>Sistemas bancários</li>
+            <li>Sites e aplicativos</li>
+          </ul>
+        </div>
+        <span class="topico-titulo">Exercícios:</span>
+        <div class="exercicios">
+          1. Crie uma classe Aluno com nome e nota.<br>
+          2. Adicione método para verificar aprovação.<br>
+          3. Desafio: Herde Aluno de Pessoa e adicione método apresentação.
+        </div>
+        <div class="dica">
+          Dica: Modele objetos pensando no mundo real!
+        </div>
+      </div>
+    </div>
+
+    <!-- Adicione mais cards com o mesmo padrão! -->
+    <!-- ... -->
+  </div>
+</section>
+<script>
+// Cards animados - JS profissional
+document.querySelectorAll('.materia-card').forEach(card => {
+  card.querySelector('.materia-header').addEventListener('click', () => {
+    document.querySelectorAll('.materia-card.open').forEach(c => { if(c!==card) c.classList.remove('open'); });
+    card.classList.toggle('open');
+  });
+});
+</script>
